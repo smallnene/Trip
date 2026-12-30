@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4eee3">
+<title>富山・飛驒・信州・金澤｜Autumn Journey 2027</title>
+<style>
+:root{--paper:#f4eee3;--card:#fffdf8;--ink:#302e28;--muted:#777064;--rust:#a34e38;--green:#536b58;--line:#e4dacb;--gold:#c18b49;--shadow:0 10px 30px #49351a12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;line-height:1.65}
+button,a{font:inherit}a{color:var(--rust);text-decoration:none}a:hover{text-decoration:underline}
+.hero{position:relative;overflow:hidden;padding:54px max(22px,calc((100vw - 1100px)/2)) 42px;background:linear-gradient(130deg,#e7ddca,#f7f1e7 55%,#d9dfd2)}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #536b5840;border-radius:50%;right:-90px;top:-130px;box-shadow:0 0 0 28px #536b5808,0 0 0 58px #536b5808}
+.kicker{letter-spacing:.2em;text-transform:uppercase;color:var(--green);font-size:.75rem;font-weight:750}
+h1{font-family:Georgia,"Noto Serif TC",serif;font-weight:650;letter-spacing:.04em;font-size:clamp(2.1rem,6vw,4.4rem);line-height:1.2;margin:12px 0}
+.subtitle{font-family:Georgia,serif;color:var(--rust);letter-spacing:.16em;font-size:1rem}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;color:#5e594f;font-size:.9rem}
+.pill{border:1px solid #8b806b55;border-radius:999px;padding:5px 12px;background:#ffffff60}
+.route{max-width:1100px;margin:0 auto;padding:24px 20px 0;display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.route a{color:var(--ink);text-align:center;border:1px solid var(--line);background:#fff9;border-radius:12px;padding:10px 4px;font-size:.78rem}
+.route b{display:block;color:var(--rust);font-size:1rem}
+.shell{max-width:1100px;margin:0 auto;padding:22px 20px 70px}
+.nav{position:sticky;top:0;z-index:5;background:#f4eee3ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:9px max(12px,calc((100vw - 1060px)/2));display:flex;gap:7px;overflow:auto}
+.nav button{white-space:nowrap;border:1px solid transparent;background:transparent;color:var(--muted);padding:8px 13px;border-radius:999px;cursor:pointer}
+.nav button.active{background:var(--green);color:white}
+.page{display:none}.page.active{display:block}
+.section-head{margin:24px 0 18px}.eyebrow{color:var(--rust);font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h2{font:600 clamp(1.7rem,4vw,2.5rem)/1.25 Georgia,"Noto Serif TC",serif;margin:5px 0 8px}
+h3{font-size:1.1rem;margin:0 0 8px;color:var(--green)}h4{margin:12px 0 5px}
+.lead{color:var(--muted);max-width:760px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}
+.card p{margin:6px 0}.card ul{margin:8px 0 0;padding-left:20px}.muted{color:var(--muted)}.small{font-size:.86rem}
+.callout{border-left:4px solid var(--gold);background:#f8f0df;padding:13px 16px;border-radius:0 12px 12px 0;margin:16px 0}
+.warning{border-left-color:var(--rust);background:#f6e8df}
+.daytop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.daytag{font-size:.78rem;color:var(--green);border:1px solid #a9b6a7;border-radius:999px;padding:5px 10px}
+.timeline{margin:18px 0 0;padding:0;list-style:none}
+.timeline li{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.time{font-weight:750;color:var(--rust);font-variant-numeric:tabular-nums}
+.timeline strong{display:block}.timeline small{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.checkgroup{margin:16px 0}.checkgroup h3{display:flex;justify-content:space-between;gap:10px}
+.progress{height:7px;border-radius:99px;background:#e8e0d3;overflow:hidden;margin:8px 0 12px}.progress span{display:block;height:100%;background:var(--green);width:0;transition:width .2s}
+.checkitem{display:flex;align-items:flex-start;gap:10px;padding:8px 2px;border-bottom:1px solid #eee8de;font-size:.92rem}
+.checkitem input{accent-color:var(--green);width:18px;height:18px;margin-top:3px;flex:none}
+.checkitem.done span{text-decoration:line-through;color:#948d81}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--line);background:#fffaf1;color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer}
+.btn.primary{background:var(--green);color:white;border-color:var(--green)}
+.maplink{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--green);font-weight:750}
+.footer{border-top:1px solid var(--line);padding-top:22px;margin-top:36px;color:var(--muted);font-size:.82rem}
+.note{font-size:.82rem;color:var(--muted)}
+@media(max-width:700px){.route{grid-template-columns:repeat(4,1fr)}.grid,.two{grid-template-columns:1fr}.shell{padding:14px 13px 50px}.hero{padding:38px 20px 30px}.timeline li{grid-template-columns:72px 1fr;gap:9px}.nav{padding-left:8px}}
+@media print{.nav,.actions,.route{display:none!important}.page{display:block!important;page-break-before:always}.hero{padding:20px}.card{box-shadow:none;break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="kicker">Autumn Journey · 2027</div>
+ <h1>富山・飛驒・信州・金澤</h1>
+ <div class="subtitle">TOYAMA · HIDA · SHINSHU · KANAZAWA</div>
+ <div class="hero-meta"><span class="pill">OCT 04 — OCT 11</span><span class="pill">8 DAYS</span><span class="pill">4 → 8 TRAVELERS</span><span class="pill">秋日慢旅手冊</span></div>
+ <p style="max-width:680px;margin-top:22px">從富山灣的海風、上高地的清晨，到高山祭的燈籠與岩瀨港町。把移動留白，把值得期待的片刻留久一點。</p>
+</header>
+<div class="route">
+ <a href="#day1" data-page="day1"><b>01</b>富山</a><a href="#day2" data-page="day2"><b>02</b>冰見</a><a href="#day3" data-page="day3"><b>03</b>上高地</a><a href="#day4" data-page="day4"><b>04</b>松本</a>
+ <a href="#day5" data-page="day5"><b>05</b>立山</a><a href="#day6" data-page="day6"><b>06</b>高山祭</a><a href="#day7" data-page="day7"><b>07</b>金澤</a><a href="#day8" data-page="day8"><b>08</b>岩瀨</a>
+</div>
+<nav class="nav" aria-label="主選單">
+ <button class="active" data-target="home">旅程總覽</button><button data-target="day1">Day 1</button><button data-target="day2">Day 2</button><button data-target="day3">Day 3</button><button data-target="day4">Day 4</button><button data-target="day5">Day 5</button><button data-target="day6">Day 6</button><button data-target="day7">Day 7</button><button data-target="day8">Day 8</button><button data-target="booking">預約清單</button><button data-target="packing">行李清單</button><button data-target="notes">行前提醒</button>
+</nav>
+<main class="shell">
+<section class="page active" id="home">
+ <div class="section-head"><div class="eyebrow">The journey</div><h2>八天，四種風景</h2><p class="lead">以已提供的行程內容整理。所有尚未公布或尚未向店家確認的時刻，均保留為待確認，不把預估班次寫成已確定資訊。</p></div>
+ <div class="grid">
+  <article class="card"><h3>住宿節奏</h3><p><b>10/4</b>　東橫 INN 富山站新幹線口2號店</p><p><b>10/5–10/6</b>　五千尺ホテル上高地（兩晚）</p><p><b>10/7</b>　星野リゾート 界 阿爾卑斯</p><p><b>10/8–10/10</b>　富山住宿（待確認完整訂房資料）</p></article>
+  <article class="card"><h3>旅程亮點</h3><ul><li>上高地住兩晚，留給晨霧、明神池與田代池。</li><li>10/9 高山祭宵祭列為當日第一順位。</li><li>界阿爾卑斯把溫泉、晚餐與在地體驗當成行程核心。</li><li>岩瀨以港町散步與地方清酒作為收尾。</li></ul></article>
+ </div>
+ <div class="callout warning"><b>航班資訊｜以你最後補充的時間為目前版本</b><br>10/4 CI370：桃園 13:30 → 富山 17:35；10/11 CI371：富山 18:35 → 桃園 20:55。這組時間尚需以華航正式訂位紀錄／2027 夏季班表再次核實。若時間變動，Day 1 晚餐與 Day 8 岩瀨離開時間要同步調整。</div>
+ <div class="grid">
+  <article class="card"><div class="eyebrow">Day 1 · 10/4 Mon</div><h3>抵達富山</h3><p>入境、取車、入住；20:30 SOTO 訂位是否可行取決於航班與入境流程。</p></article>
+  <article class="card"><div class="eyebrow">Day 2 · 10/5 Tue</div><h3>冰見・雨晴・上高地</h3><p>漁港早餐、雨晴海岸，轉往高山搭巴士進入上高地。</p></article>
+  <article class="card"><div class="eyebrow">Day 3 · 10/6 Wed</div><h3>上高地慢行</h3><p>河童橋、明神方向、明神池、田代池，依天候與體力彈性調整。</p></article>
+  <article class="card"><div class="eyebrow">Day 4 · 10/7 Thu</div><h3>松本・界阿爾卑斯</h3><p>松本街區散步，提早入住，安排溫泉與飯店活動。</p></article>
+  <article class="card"><div class="eyebrow">Day 5 · 10/8 Fri</div><h3>立山黑部</h3><p>扇澤進、立山站出，依官方 2027 交通時刻與票務調整。</p></article>
+  <article class="card"><div class="eyebrow">Day 6 · 10/9 Sat</div><h3>高山祭宵祭</h3><p>白天看屋台與奉納，晚上保留完整時間欣賞宵祭。</p></article>
+  <article class="card"><div class="eyebrow">Day 7 · 10/10 Sun</div><h3>金澤・清酒・購物</h3><p>東木早餐、近江町市場、FORUS、SAKE食堂；晚間活動需配合回富山交通。</p></article>
+  <article class="card"><div class="eyebrow">Day 8 · 10/11 Mon</div><h3>環水公園・岩瀨</h3><p>星巴克、岩瀨老街與地方清酒；18:35 航班需預留機場報到時間。</p></article>
+ </div>
+</section>
+<section class="page" id="day1">
+ <div class="section-head"><div class="eyebrow">Monday · October 4</div><div class="daytop"><h2>Day 1｜台北 → 富山</h2><span class="daytag">抵達・晚餐</span></div><p class="lead">第一天不塞景點，將重點放在順利入境、取車與入住。</p></div>
+ <div class="card"><h3>當日時間軸</h3><ul class="timeline">
+ <li><span class="time">11:30</span><div><strong>抵達桃園機場</strong><small>依航班時間預留報到與安檢時間。</small></div></li>
+ <li><span class="time">13:30</span><div><strong>CI370 桃園 → 富山</strong><small>預計 17:35 抵達；請以電子機票為準。</small></div></li>
+ <li><span class="time">17:35後</span><div><strong>富山機場入境、領行李、租車</strong><small>入境與取車時間需留彈性。</small></div></li>
+ <li><span class="time">傍晚</span><div><strong>東橫 INN 富山站新幹線口2號店 Check-in</strong><small>住宿、整理行李。</small></div></li>
+ <li><span class="time">20:30</span><div><strong>SOTO 晚餐（預約）</strong><small>米其林星級與訂位資訊仍需核對；若航班延誤或入境較久，需與餐廳確認能否保留。</small></div></li>
+ </ul></div>
+ <div class="callout warning">這天不建議再安排購物或景點。20:30 訂位是否趕得上，需確認機場取車流程、飯店停車與餐廳交通方式。</div>
+</section>
+<section class="page" id="day2">
+ <div class="section-head"><div class="eyebrow">Tuesday · October 5</div><h2>Day 2｜冰見・雨晴・上高地</h2><p class="lead">富山灣海景開場，午後轉入山區。此日交通銜接是整趟最需要留緩衝的一段。</p></div>
+ <div class="card"><h3>當日時間軸</h3><ul class="timeline">
+ <li><span class="time">06:00</span><div><strong>飯店退房、行李寄存</strong><small>先確認東橫 INN 寄放行李規則。</small></div></li>
+ <li><span class="time">06:30</span><div><strong>冰見漁港／魚市場</strong><small>約 60–75 分鐘；拍賣見學須另外確認是否開放。</small></div></li>
+ <li><span class="time">07:45</span><div><strong>市場早餐</strong><small>約 30–40 分鐘。</small></div></li>
+ <li><span class="time">08:30</span><div><strong>きんつば本舗 次郎平</strong><small>約 20 分鐘；確認要去本店或大野店。</small></div></li>
+ <li><span class="time">09:15</span><div><strong>雨晴海岸</strong><small>約 45–60 分鐘；能否看見立山連峰取決於雲量與能見度。</small></div></li>
+ <li><span class="time">10:15</span><div><strong>比美乃江公園、展望台</strong><small>約 20 分鐘。</small></div></li>
+ <li><span class="time">11:00</span><div><strong>前往高山</strong><small>車程估約 2 小時，需依實際路況調整。</small></div></li>
+ <li><span class="time">13:00</span><div><strong>高山午餐</strong><small>約 45 分鐘；勿安排過長用餐。</small></div></li>
+ <li><span class="time">13:45</span><div><strong>還車</strong><small>預留約 30 分鐘，確認還車點與巴士中心距離。</small></div></li>
+ <li><span class="time">14:15</span><div><strong>高山濃飛巴士中心候車</strong><small>高山至上高地依當季直通班次或平湯轉乘安排。</small></div></li>
+ <li><span class="time">約15:00</span><div><strong>巴士前往上高地</strong><small>班次與車程待 2027 官方時刻表確認。</small></div></li>
+ <li><span class="time">約16:00</span><div><strong>五千尺酒店 Check-in</strong><small>步行搬運行李，抵達後以休息為主。</small></div></li>
+ </ul></div>
+ <div class="two"><article class="card"><h3>店家與景點</h3><p><b>冰見漁港魚市場：</b>看當日漁獲與富山灣魚種；拍賣見學不是一般市場營業時間，需另查。</p><p><b>きんつば本舗 次郎平：</b>以傳統金鍔、季節和菓子為主；店鋪與公休日請出發前再確認。</p><p><b>雨晴海岸：</b>女岩、富山灣與立山連峰同框的經典視角。</p></article><article class="card"><h3>交通提醒</h3><p>一般自駕車不能直接開進上高地。請先確認高山還車點、濃飛巴士中心步行距離，以及 4 人巴士座位。</p><p><b>いわきの早蕨：</b>建議改至 Day 6 早上採買；官方營業資訊曾列 09:00–15:00、售完提早結束，仍需確認當日公告。</p></article></div>
+ <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Himi+Fishing+Port+Toyama">↗ 冰見漁港地圖</a>　<a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Amaharashi+Coast+Toyama">↗ 雨晴海岸地圖</a>
+</section>
+<section class="page" id="day3">
+ <div class="section-head"><div class="eyebrow">Wednesday · October 6</div><h2>Day 3｜上高地・山裡的慢一天</h2><p class="lead">不追求走完所有路線，讓清晨、溪流與森林成為主角。</p></div>
+ <div class="card"><h3>建議節奏</h3><ul class="timeline">
+ <li><span class="time">05:45</span><div><strong>起床看晨霧</strong><small>依天候決定是否外出。</small></div></li><li><span class="time">06:15</span><div><strong>河童橋周邊散步拍照</strong><small>清晨人潮較少，留意氣溫與路面狀況。</small></div></li>
+ <li><span class="time">07:00</span><div><strong>五千尺早餐</strong><small>依住宿方案及餐廳安排。</small></div></li><li><span class="time">08:30</span><div><strong>明神方向散步</strong><small>可依同行者體力折返，不必全員走相同距離。</small></div></li>
+ <li><span class="time">10:00</span><div><strong>明神池</strong><small>保留拍照與休息時間。</small></div></li><li><span class="time">11:30</span><div><strong>回程或休息</strong><small>依步行狀況調整。</small></div></li>
+ <li><span class="time">12:30</span><div><strong>午間自由活動</strong><small>咖啡、午餐、飯店休息。</small></div></li><li><span class="time">14:00</span><div><strong>田代池、田代濕原</strong><small>秋色與水面倒影；若天候不佳可取消。</small></div></li>
+ <li><span class="time">16:00</span><div><strong>回飯店休息</strong></div></li><li><span class="time">17:30</span><div><strong>飯店晚餐</strong><small>確認兩晚菜色是否不同、用餐時間及特殊飲食。</small></div></li>
+ <li><span class="time">晚間</span><div><strong>河童橋周邊黃昏散步</strong><small>注意天黑時間與保暖。</small></div></li></ul></div>
+ <div class="grid"><article class="card"><h3>三個拍照時段</h3><ul><li>清晨河童橋：穗高連峰與梓川。</li><li>明神池：較靜謐的森林水景。</li><li>田代池：水面、濕原與山景。</li></ul></article><article class="card"><h3>五千尺酒店</h3><p>Check-in 15:00、Check-out 11:00（依飯店最新規定確認）。咖啡廳、商店與餐飲時間可能隨季節調整。非住客入浴限制請依官方規定。</p><p>兩晚住宿建議把晨昏景色與飯店休息列為行程本身。</p></article></div>
+ <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kamikochi+Kappa+Bridge">↗ 河童橋地圖</a>　<a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Myojin+Pond+Kamikochi">↗ 明神池地圖</a>
+</section>
+<section class="page" id="day4">
+ <div class="section-head"><div class="eyebrow">Thursday · October 7</div><h2>Day 4｜上高地 → 松本 → 界阿爾卑斯</h2><p class="lead">上午離開山谷，下午把節奏放慢，提早入住飯店。</p></div>
+ <div class="card"><h3>當日時間軸</h3><ul class="timeline">
+ <li><span class="time">06:30</span><div><strong>上高地最後散步</strong></div></li><li><span class="time">08:00</span><div><strong>早餐</strong></div></li><li><span class="time">09:00</span><div><strong>Check-out</strong></div></li><li><span class="time">09:30–11:00</span><div><strong>上高地 → 松本</strong><small>巴士時刻與座位待確認。</small></div></li><li><span class="time">11:15</span><div><strong>松本午餐</strong><small>8 人座位需先確認。</small></div></li><li><span class="time">12:30</span><div><strong>中町通、繩手通</strong><small>白壁土藏、工藝選物、青蛙主題小店。</small></div></li><li><span class="time">14:00</span><div><strong>松本城外觀</strong><small>以外觀與護城河周邊散步為主。</small></div></li><li><span class="time">14:45</span><div><strong>前往大町</strong><small>交通方式、行李與 8 人接駁需確認。</small></div></li><li><span class="time">15:00–15:30</span><div><strong>目標抵達界阿爾卑斯</strong><small>爭取參與下午在地體驗；實際接駁時間待確認。</small></div></li><li><span class="time">下午／晚間</span><div><strong>溫泉、在地活動、一泊二食</strong><small>活動場次與晚餐時間請向飯店確認。</small></div></li>
+ </ul></div>
+ <div class="grid"><article class="card"><h3>松本午餐候選</h3><p>鰻の松嘉（鰻魚）、蕎麦倶楽部 佐々木（信州蕎麥）。「小麦蕎麦 池」及「山勢」需先核對正式店名與地圖位置。以路線順、8 人可否同桌為優先。</p></article><article class="card"><h3>界阿爾卑斯入住重點</h3><p>把溫泉、信州食材晚餐與飯店文化活動當作主要行程。你提供的活動資訊列有下午場 14:30–17:00、晚間場 18:30–21:30，每次約 20 分鐘；請以飯店當日公告為準。</p></article></div>
+ <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nawate+Street+Matsumoto">↗ 繩手通地圖</a>　<a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=KAI+Alps+Omachi">↗ 界阿爾卑斯地圖</a>
+</section>
+<section class="page" id="day5">
+ <div class="section-head"><div class="eyebrow">Friday · October 8</div><h2>Day 5｜扇澤 → 立山黑部 → 富山</h2><p class="lead">跨越立山連峰的一天。以下為規劃節奏，不是已確認的 2027 交通班次。</p></div>
+ <div class="card"><h3>建議時間軸</h3><ul class="timeline">
+ <li><span class="time">06:30</span><div><strong>界阿爾卑斯早餐</strong></div></li><li><span class="time">07:30</span><div><strong>Check-out，前往扇澤</strong><small>車程及接駁方式待確認。</small></div></li><li><span class="time">08:00</span><div><strong>扇澤站報到</strong><small>預留購票、整理行李時間。</small></div></li><li><span class="time">08:30</span><div><strong>扇澤出發（目標）</strong><small>以 2027 官方時刻表為準。</small></div></li><li><span class="time">上午</span><div><strong>黑部水庫、黑部湖、黑部平、大觀峰</strong><small>依交通接續與現場人潮彈性調整。</small></div></li><li><span class="time">約12:00</span><div><strong>室堂</strong><small>預留午餐與高山景觀停留時間。</small></div></li><li><span class="time">下午</span><div><strong>立山高原巴士、美女平、立山站</strong><small>依官方時刻表銜接。</small></div></li><li><span class="time">15:30–16:30</span><div><strong>前往富山車站</strong><small>預估時間，依交通方式與路況調整。</small></div></li><li><span class="time">17:00</span><div><strong>領行李、入住富山飯店</strong><small>先確認行李配送是否能於當日抵達。</small></div></li></ul></div>
+ <div class="grid"><article class="card"><h3>山上飲食與裝備</h3><ul><li>扇澤先備水、飯糰或麵包。</li><li>室堂安排午餐，另備小點心。</li><li>帶保暖、防風、防水衣物與好走鞋。</li><li>山區氣溫變化大，依當日預報調整。</li></ul></article><article class="card"><h3>行李配送｜先取得書面確認</h3><p>優先詢問界阿爾卑斯能否配送至富山住宿飯店。若要送至車站，須確認收件櫃檯名稱、營業時間、8 件行李可否受理及 10/8 當日領取保證。護照、藥品與貴重物品隨身攜帶。</p></article></div>
+ <div class="callout">立山黑部 2027 票務、營運時刻與各交通工具接續，請以官方公告為準。規劃中的 08:30 出發及各站停留時間不可視為已訂班次。</div>
+ <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tateyama+Kurobe+Alpine+Route+Ogizawa">↗ 扇澤站地圖</a>
+</section>
+<section class="page" id="day6">
+ <div class="section-head"><div class="eyebrow">Saturday · October 9</div><h2>Day 6｜富山 → 高山・秋之高山祭</h2><p class="lead">這天以高山祭宵祭為核心。不要安排會卡住晚間觀賞時間的固定晚餐。</p></div>
+ <div class="callout warning"><b>祭典日期與時程：</b>10/9 為你規劃的高山秋祭日。下列時刻為參考節奏，2027 年正式路線、奉納時間、交通管制及觀賞區域仍待官方公告。</div>
+ <div class="card"><h3>祭典日安排</h3><ul class="timeline">
+ <li><span class="time">早上</span><div><strong>富山出發前往高山</strong><small>特急ひだ或其他交通，8 人指定席需預約。</small></div></li><li><span class="time">早上</span><div><strong>いわきの早蕨採買（可選）</strong><small>建議先電話確認營業與預留數量，售完可能提早結束。</small></div></li><li><span class="time">09:00起</span><div><strong>屋台曳き揃え（參考）</strong><small>欣賞祭屋台，依當年官方安排。</small></div></li><li><span class="time">中午／下午</span><div><strong>からくり奉納、御神幸（參考）</strong><small>奉納時間與地點需查當年公告。</small></div></li><li><span class="time">白天</span><div><strong>高山街區與小吃</strong><small>陣屋だんご店、二四三屋等依現場營業情況採買。</small></div></li><li><span class="time">18:00後</span><div><strong>宵祭（參考）</strong><small>將晚上完整留給點燈屋台與祭典氛圍。</small></div></li><li><span class="time">祭典後</span><div><strong>簡單宵夜／返回住宿</strong><small>不安排需準時入席的正式晚餐。</small></div></li></ul></div>
+ <div class="grid"><article class="card"><h3>美食採買</h3><p><b>丸明 飛驒高山店：</b>飛驒牛燒肉、牛排、壽喜燒；祭典日人潮多，確認 8 人用餐方式。</p><p><b>TRAIN BLEU：</b>麵包名店，售完提早結束；建議開店前後安排，仍以當日公告為準。</p><p><b>陣屋だんご店、二四三屋：</b>醬油團子、五平餅等小吃。</p></article><article class="card"><h3>觀賞策略</h3><p>白天先看屋台與奉納，晚上保留宵祭。可把下一之町通列為候選觀賞區，但需遵從現場動線與管制，不保證人潮較少。</p><p>祭典當日交通、餐飲及店家營業都可能不同於平日。</p></article></div>
+ <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sakurayama+Hachimangu+Takayama">↗ 櫻山八幡宮地圖</a>　<a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Takayama+Old+Town">↗ 高山老街地圖</a>
+</section>
+<section class="page" id="day7">
+ <div class="section-head"><div class="eyebrow">Sunday · October 10</div><h2>Day 7｜金澤・海鮮・清酒・購物</h2><p class="lead">早餐精緻、午餐海鮮、下午集中購物，晚間飲酒安排必須先解決回富山交通。</p></div>
+ <div class="card"><h3>建議時間軸</h3><ul class="timeline">
+ <li><span class="time">07:00</span><div><strong>富山出發</strong><small>北陸新幹線或其他交通，8 人座位待確認。</small></div></li><li><span class="time">09:00–10:30</span><div><strong>日々魚数寄 東木早餐（目標）</strong><small>需確認 2027/10/10 是否營業；你提供的休假規則顯示第二個星期日可能休息，這是高優先確認事項。</small></div></li><li><span class="time">早餐後</span><div><strong>近江町市場散步</strong><small>依實際早餐時間調整。</small></div></li><li><span class="time">11:30左右</span><div><strong>海鮮午餐</strong><small>從你原先地圖收藏店家中選擇，需確認店名與 8 人接待。</small></div></li><li><span class="time">13:00–15:30</span><div><strong>金澤 FORUS 購物</strong><small>保留約 2.5 小時。</small></div></li><li><span class="time">15:45</span><div><strong>SAKE食堂 by 農口尚彦研究所</strong><small>車站內立飲候選；不能預約，請確認當日營業。</small></div></li><li><span class="time">傍晚</span><div><strong>自由活動／晚餐</strong><small>能登牛或海鮮擇一，不要把餐程排得太滿。</small></div></li><li><span class="time">晚間</span><div><strong>酒粋 醍醐（金澤店）候選</strong><small>若安排日本酒放題，必須確認方案、8 人座位及回富山末班交通；飲酒後不可開車。</small></div></li></ul></div>
+ <div class="grid"><article class="card"><h3>餐飲備註</h3><p><b>日々魚数寄 東木：</b>早餐時段與休假規則需直接確認，尤其 10/10 是第二個星期日。</p><p><b>SAKE食堂：</b>適合少量品飲不同酒款與小食；不預設有座位或可預約。</p></article><article class="card"><h3>購物與回程</h3><p>FORUS 以金澤站旁購物為主，集中安排可減少折返。若要去醍醐放題，先確認回富山的交通時間與安全返程方案。</p></article></div>
+ <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Omicho+Market+Kanazawa">↗ 近江町市場地圖</a>　<a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kanazawa+Forus">↗ 金澤 FORUS 地圖</a>
+</section>
+<section class="page" id="day8">
+ <div class="section-head"><div class="eyebrow">Monday · October 11</div><h2>Day 8｜環水公園・岩瀨・返台</h2><p class="lead">用富山運河與港町老街收尾。航班為 18:35 起飛的目前規劃版本，務必留足機場時間。</p></div>
+ <div class="card"><h3>建議時間軸</h3><ul class="timeline">
+ <li><span class="time">早上</span><div><strong>早餐：富山灣魚料理</strong><small>依住宿位置與店家營業時間決定。</small></div></li><li><span class="time">08:00</span><div><strong>富岩運河環水公園</strong></div></li><li><span class="time">08:30</span><div><strong>Starbucks 富山環水公園店</strong><small>咖啡、拍照；營業時間以店家公告為準。</small></div></li><li><span class="time">09:30–10:00</span><div><strong>富岩水上ライン前往岩瀨（目標）</strong><small>2027 班次與 10/11 是否航行待確認。</small></div></li><li><span class="time">10:30–14:00</span><div><strong>岩瀨老街散步</strong><small>桝田酒造店周邊、森家、老屋店鋪與地方選物。</small></div></li><li><span class="time">14:00–14:30</span><div><strong>離開岩瀨、返回富山</strong><small>預留交通與取行李時間。</small></div></li><li><span class="time">約16:00</span><div><strong>抵達富山機場</strong><small>請依航空公司報到截止時間調整，勿壓線。</small></div></li><li><span class="time">18:35</span><div><strong>CI371 富山 → 桃園</strong><small>預計 20:55 抵達桃園；以正式機票為準。</small></div></li></ul></div>
+ <div class="grid"><article class="card"><h3>岩瀨散步清單</h3><p><b>桝田酒造店：</b>滿壽泉酒藏核心地標；酒藏參觀、試飲及販售安排須事先確認。</p><p><b>沙石：</b>你提供的資料列有滿壽泉付費試飲方案；10/11 祝日營業與當日受理狀況需再核實。</p><p><b>森家：</b>北前船時代廻船問屋建築，開放時間待確認。</p><p><b>大塚屋三角銅鑼燒：</b>你提供的資料列星期一公休，暫不列為必去。</p></article><article class="card"><h3>國定假日提醒</h3><p>2027/10/11 為日本「スポーツの日」。祝日可能影響店家營業、交通班次及人潮。不要預設酒藏或所有老街店家都開門。</p><p>岩瀨水上線若停航，改用電車／路面電車等替代交通，需先查當日班次。</p></article></div>
+ <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Fugan+Canal+Kansui+Park+Toyama">↗ 環水公園地圖</a>　<a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Iwase+Old+Town+Toyama">↗ 岩瀨老街地圖</a>
+</section>
+<section class="page" id="booking">
+ <div class="section-head"><div class="eyebrow">Before departure</div><h2>預約與確認清單</h2><p class="lead">勾選狀態會自動保存在這台裝置的瀏覽器。共 28 項；換手機或清除瀏覽資料後不會自動同步。</p></div>
+ <div class="card"><div id="bookingProgress"></div><div class="actions"><button class="btn" onclick="resetList('booking')">重設此清單</button><button class="btn" onclick="window.print()">列印清單</button></div></div>
+ <div id="bookingList"></div>
+</section>
+<section class="page" id="packing">
+ <div class="section-head"><div class="eyebrow">Packing notes</div><h2>行前與行李 Checklist</h2><p class="lead">依上高地、立山黑部與清酒伴手禮需求整理。共 32 項，勾選狀態會保存在本機瀏覽器。</p></div>
+ <div class="card"><div id="packingProgress"></div><div class="actions"><button class="btn" onclick="resetList('packing')">重設此清單</button><button class="btn" onclick="window.print()">列印清單</button></div></div>
+ <div id="packingList"></div>
+</section>
+<section class="page" id="notes">
+ <div class="section-head"><div class="eyebrow">Travel intelligence</div><h2>行前提醒與風險檢查</h2><p class="lead">把會影響整趟旅行的變數集中在這裡，出發前逐項確認。</p></div>
+ <div class="grid">
+  <article class="card"><h3>最高優先｜航班</h3><p>目前依最後補充採用 CI370 10/4 13:30 桃園起飛、17:35 抵達富山；CI371 10/11 18:35 富山起飛、20:55 抵達桃園。請以正式電子機票與華航公告核實。</p></article>
+  <article class="card"><h3>交通｜上高地</h3><p>自駕車不能直接進入上高地。高山還車後接巴士，須確認 2027 班次、轉乘方式、行李尺寸及 4 人座位。</p></article>
+  <article class="card"><h3>交通｜立山黑部</h3><p>2027 年營運時間、票務開賣、各段交通接續皆以官方公告為準。此手冊時間軸是規劃草案，不是車票時刻。</p></article>
+  <article class="card"><h3>活動｜高山祭</h3><p>2027 年正式祭典時程、屋台路線、奉納時間與交通管制尚待公告。10/9 晚間保留給宵祭，不宜安排固定晚餐。</p></article>
+  <article class="card"><h3>住宿｜界阿爾卑斯</h3><p>確認 8 人房型、晚餐時段、活動預約、接駁與行李配送。建議 15:00–15:30 抵達目標仍需交通可行性驗證。</p></article>
+  <article class="card"><h3>餐飲｜8 人團體</h3><p>優先確認可否同桌、是否接受預約、是否有團體限制。祭典日與假日不宜依平日營業資訊推定。</p></article>
+  <article class="card"><h3>岩瀨｜祝日營業</h3><p>10/11 為日本國定假日。桝田酒造店、沙石、森家與水上線都要逐一確認當日營業或航行。</p></article>
+  <article class="card"><h3>清酒行程｜返程安全</h3><p>金澤若安排日本酒放題，必須先規劃安全返富山方式；飲酒後不開車，也不要把末班車當作可冒險壓線的選項。</p></article>
+ </div>
+ <div class="callout warning"><b>尚未取得的關鍵資料：</b>完整 Google Maps 收藏清單、正式航班電子機票、2027 年交通班次、店家對 8 人的回覆、飯店行李配送確認。這些未提供的內容沒有被本手冊擅自補成確定資訊。</div>
+</section>
+<div class="footer">AUTUMN JOURNEY 2027 · 富山・飛驒・信州・金澤<br>此手冊依目前提供的行程資料製作。營業時間、交通、票價、活動與航班均可能變動，請以出發前官方公告、正式訂位及票券為準。</div>
+</main>
+<script>
+const lists={
+booking:[
+["餐廳預約",["SOTO：4人，10/4 20:30，確認航班與到店時間","五千尺：確認兩晚晚餐菜色、用餐時間及特殊飲食","松本午餐：選定餐廳，確認8人座位","東木：10/10 早餐，確認8人及第二個星期日是否營業","丸明：確認8人是否可安排同時用餐","醍醐金澤：確認日本酒放題方案、8人座位與預約方式"]],
+["交通與票券",["華航去回程：取得2027年10月正式航班時間","富山機場租車：確認取還車時間及異地還車","高山→上高地巴士：4人訂位","上高地→松本巴士：8人訂位","松本→大町交通：確認8人及行李安排","立山黑部：依官方公告購買8人網路票","界阿爾卑斯→扇澤：確認巴士接駁","富山→高山特急ひだ：8人指定席","富山→金澤北陸新幹線：8人座位","富岩水上線：確認2027年10月11日班次並訂票"]],
+["住宿與行李",["東橫INN：確認10/5至10/8寄放行李規則","五千尺：確認行李攜入及寄送需求","界阿爾卑斯：8人房型、晚餐、活動場次","界阿爾卑斯→富山：8件行李配送方式、費用、到達日期","富山飯店：確認10/8收件及行李領取方式"]],
+["祭典及其他",["確認2027年高山祭宵祭正式路線與時間","確認TRAIN BLEU當日營業及麵包供應","いわきの早蕨：確認10/9營業及預留數量","確認冰見魚市場拍賣見學當日開放情況","確認次郎平本店／大野店實際購買地點","確認SOTO米其林星級與訂位條件","確認10/11岩瀨商店的國定假日營業資訊"]]
+],
+packing:[
+["重要文件",["護照及影本","台灣駕照、日文譯本","國際信用卡、日圓現金","旅遊保險","機票及飯店預約資料","租車預約及取車文件"]],
+["上高地與立山黑部",["防風防水外套","保暖中層衣物","排汗衣物","好走防滑健行鞋","帽子、手套","雨具","登山襪","行動電源","水壺","小背包","防曬用品"]],
+["一般旅遊",["換洗衣物","睡衣","盥洗用品","常備藥品","個人藥物","充電線及轉接頭","相機及記憶卡","環保購物袋","行李秤"]],
+["行李管理",["大型行李貼上姓名標籤","隨身包放護照與藥品","上高地兩晚所需衣物獨立分裝","立山黑部當日用品獨立打包","清酒伴手禮預留行李空間","準備防撞包材及酒瓶保護袋"]]
+]};
+function key(type,i){return "autumn27_"+type+"_"+i}
+function renderList(type){
+ const root=document.getElementById(type+"List");root.innerHTML="";
+ let idx=0;
+ lists[type].forEach(([group,items])=>{
+  const box=document.createElement("div");box.className="card checkgroup";
+  const h=document.createElement("h3");h.innerHTML=`<span>${group}</span><span class="muted small" id="${type}Count${lists[type].indexOf([group,items])}"></span>`;box.appendChild(h);
+  items.forEach(item=>{
+   const label=document.createElement("label");label.className="checkitem";
+   const input=document.createElement("input");input.type="checkbox";input.dataset.index=idx;input.checked=localStorage.getItem(key(type,idx))==="1";
+   const span=document.createElement("span");span.textContent=item;if(input.checked)label.classList.add("done");
+   input.addEventListener("change",()=>{localStorage.setItem(key(type,idx),input.checked?"1":"0");label.classList.toggle("done",input.checked);update(type)});
+   label.append(input,span);box.appendChild(label);idx++;
+  });
+  root.appendChild(box);
+ });
+ update(type);
+}
+function update(type){
+ const inputs=[...document.querySelectorAll("#"+type+"List input")],done=inputs.filter(x=>x.checked).length,total=inputs.length,pct=total?done/total*100:0;
+ const el=document.getElementById(type+"Progress");el.innerHTML=`<b>${done} / ${total}</b> 已完成 <span class="muted small">（${Math.round(pct)}%）</span><div class="progress"><span style="width:${pct}%"></span></div>`;
+}
+function resetList(type){if(confirm("確定要清除此清單的所有勾選紀錄？")){[...document.querySelectorAll("#"+type+"List input")].forEach(x=>{localStorage.removeItem(key(type,x.dataset.index));x.checked=false;x.closest("label").classList.remove("done")});update(type)}}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.target===id));
+ window.scrollTo({top:document.querySelector(".nav").offsetTop,behavior:"smooth"});
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.target)));
+document.querySelectorAll(".route a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showPage(a.dataset.page)}));
+renderList("booking");renderList("packing");
+</script>
+</body></html>
